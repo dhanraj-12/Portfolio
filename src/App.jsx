@@ -306,7 +306,7 @@ function ExperienceSection({ experience }) {
 
                 <div className="pl-5 sm:pl-6">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
-                    <h3 className="text-2xl sm:text-3xl font-bold group-hover:text-sage transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-bold transition-colors">
                       {exp.company}
                     </h3>
                     <span className="text-xs uppercase tracking-[0.15em] text-taupe font-semibold bg-beige-100 px-3 py-1 rounded-full w-fit mt-1 sm:mt-2 flex-shrink-0">
