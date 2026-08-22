@@ -1,38 +1,41 @@
 {
   "personal": {
-    "name": "Jane Doe",
-    "title": "Senior Software Engineer",
-    "bio": "Building scalable web applications and elegant user interfaces.",
-    "email": "jane@example.com",
-    "github": "https://github.com",
-    "linkedin": "https://linkedin.com"
+    "name": "Dhanraj Jadhav",
+    "title": "Software Developer",
+    "tagline": "Building things that matter.",
+    "bio": "B.Tech IT student and Software Developer Intern passionate about building scalable web applications, backend services, and high-performance systems.",
+    "email": "dj004786@gmail.com",
+    "github": "https://github.com/dhanraj-12",
+    "linkedin": "https://linkedin.com",
+    "resume": "/resume.pdf"
   },
   "experience": [
     {
-      "company": "Tech Corp",
-      "role": "Senior Engineer",
-      "duration": "2021 - Present",
-      "description": "Lead frontend development and architecture for high-traffic web applications."
-    },
-    {
-      "company": "Startup Inc",
-      "role": "Software Engineer",
-      "duration": "2018 - 2021",
-      "description": "Developed dynamic React components and optimized performance."
+      "company": "UBS",
+      "role": "Software Developer Intern",
+      "duration": "Jun 2026 - Jul 2026",
+      "description": "Contributed to a Report Engineering Platform that automates dynamic report generation through configuration-driven workflows. Developed React-based frontend applications with complex state management and data visualization, and built backend services using Python FastAPI and REST APIs for large-scale report generation.",
+      "highlights": [
+        "Built config-driven report generation workflows",
+        "Developed React frontends with complex state management",
+        "Built Python FastAPI backend services and REST APIs"
+      ]
     }
   ],
   "projects": [
     {
-      "name": "Project Alpha",
-      "description": "A comprehensive dashboard for analytics.",
-      "tech": "React, Tailwind, Node.js",
-      "link": "https://example.com"
+      "name": "Uploadify",
+      "description": "A full-stack video collaboration platform enabling seamless workflows between creators and editors.",
+      "tech": ["MERN", "Amazon S3", "Google OAuth", "YouTube Data API", "JWT"],
+      "github": "https://github.com",
+      "live": ""
     },
     {
-      "name": "Project Beta",
-      "description": "Open-source tool for developer productivity.",
-      "tech": "Go, CLI",
-      "link": "https://github.com"
+      "name": "ShellChat",
+      "description": "A real-time multi-client chat application built in C++ with room-based communication, message encryption, and concurrent client handling.",
+      "tech": ["C++", "POSIX Sockets", "TCP/IP", "Multithreading", "Caesar Cipher"],
+      "github": "https://github.com",
+      "live": ""
     }
   ]
 }

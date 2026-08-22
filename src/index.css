@@ -4,6 +4,29 @@
 
 @layer base {
   body {
-    @apply bg-beige-100 text-charcoal;
+    @apply bg-beige-100 text-charcoal antialiased;
+  }
+
+  ::selection {
+    @apply bg-sage text-white;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Scroll-reveal observer target: invisible by default, animated in via JS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
