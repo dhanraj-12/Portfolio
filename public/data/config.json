@@ -7,9 +7,8 @@
     "photo": "/photo.jpg",
     "email": "dj004786@gmail.com",
     "github": "https://github.com/dhanraj-12",
-    "linkedin": "https://linkedin.com",
-    "x": "https://x.com",
-    "resume": "/resume.pdf"
+    "linkedin": "https://www.linkedin.com/in/dhanraj-jadhav-473451291/",
+    "x": "https://x.com/geekydhanraj"
   },
   "experience": [
     {
@@ -29,15 +28,42 @@
       "name": "Uploadify",
       "description": "A full-stack video collaboration platform enabling seamless workflows between creators and editors.",
       "tech": ["MERN", "Amazon S3", "Google OAuth", "YouTube Data API", "JWT"],
-      "github": "https://github.com",
+      "github": "https://github.com/dhanraj-12/Uploadify",
       "live": ""
     },
     {
       "name": "ShellChat",
       "description": "A real-time multi-client chat application built in C++ with room-based communication, message encryption, and concurrent client handling.",
       "tech": ["C++", "POSIX Sockets", "TCP/IP", "Multithreading", "Caesar Cipher"],
-      "github": "https://github.com",
+      "github": "https://github.com/dhanraj-12/ShellChat",
       "live": ""
+    },
+    {
+      "name": "Textbook RAG",
+      "description": "A retrieval-augmented generation pipeline for querying textbooks using hierarchical document chunking, semantic embeddings, hybrid retrieval, and context-aware search.",
+      "tech": ["Python", "RAG", "LangChain", "BGE-M3", "ChromaDB", "BM25", "Hugging Face"],
+      "github": "https://github.com/dhanraj-12/RAG",
+      "live": ""
+    }
+  ],
+  "competitive": [
+    {
+      "platform": "LeetCode",
+      "handle": "dhanraj11",
+      "profileUrl": "https://leetcode.com/u/dhanraj11",
+      "color": "#F89F1B"
+    },
+    {
+      "platform": "Codeforces",
+      "handle": "dhanraj_12",
+      "profileUrl": "https://codeforces.com/profile/dhanraj_12",
+      "color": "#318CE7"
+    },
+    {
+      "platform": "CodeChef",
+      "handle": "dhanraj_99",
+      "profileUrl": "https://www.codechef.com/users/dhanraj_99",
+      "color": "#5B4638"
     }
   ]
 }

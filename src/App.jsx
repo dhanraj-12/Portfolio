@@ -108,6 +108,7 @@ function Navbar({ name }) {
   const navLinks = [
     { href: '#experience', label: 'Experience' },
     { href: '#projects', label: 'Projects' },
+    { href: '#competitive', label: 'CP' },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -394,6 +395,383 @@ function ProjectsSection({ projects }) {
   );
 }
 
+// ---- Competitive Programming Section (Live Fetching) ----
+
+const API_BASE = 'https://competeapi.vercel.app/user';
+
+// Fetch and normalize stats from each platform
+async function fetchLeetCode(handle) {
+  const res = await fetch(`${API_BASE}/leetcode/${handle}/`);
+  if (!res.ok) throw new Error('LeetCode API error');
+  const json = await res.json();
+  const d = json.data || json;
+  const user = d.matchedUser || {};
+  const contest = d.userContestRanking || {};
+  const acStats = user.submitStats?.acSubmissionNum || [];
+  const totalSolved = acStats.find(s => s.difficulty === 'All')?.count || 0;
+  return {
+    rating: Math.round(contest.rating || 0),
+    maxRating: Math.round(contest.rating || 0),
+    problemsSolved: totalSolved,
+    contests: contest.attendedContestsCount || 0,
+    ratingHistory: null, // LeetCode contest history not available via this API
+  };
+}
+
+async function fetchCodeforces(handle) {
+  const res = await fetch(`${API_BASE}/codeforces/${handle}/`);
+  if (!res.ok) throw new Error('Codeforces API error');
+  const json = await res.json();
+  const userInfo = json[0] || {};
+  const ratingsData = json[1]?.ratings || [];
+
+  // Sample the rating history to keep the chart readable (last 20 contests max)
+  const sampled = ratingsData.length > 20
+    ? ratingsData.filter((_, i) => {
+        const step = Math.max(1, Math.floor((ratingsData.length - 1) / 19));
+        return i % step === 0 || i === ratingsData.length - 1;
+      }).slice(0, 20)
+    : ratingsData;
+
+  const ratingHistory = sampled.map(r => {
+    const d = new Date(r.ratingUpdateTimeSeconds * 1000);
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return {
+      date: `${months[d.getMonth()]} ${String(d.getFullYear()).slice(-2)}`,
+      rating: r.newRating,
+      contest: r.contestName,
+    };
+  });
+
+  return {
+    rating: userInfo.rating || 0,
+    maxRating: userInfo.maxRating || 0,
+    problemsSolved: null, // not provided by this endpoint
+    contests: ratingsData.length,
+    rank: userInfo.rank,
+    ratingHistory,
+  };
+}
+
+async function fetchCodeChef(handle) {
+  const res = await fetch(`${API_BASE}/codechef/${handle}/`);
+  if (!res.ok) throw new Error('CodeChef API error');
+  const json = await res.json();
+  // Parse global rank - API returns it with whitespace/newlines
+  const globalRankRaw = json.global_rank || '';
+  const globalRank = globalRankRaw.toString().replace(/\s+/g, '').trim();
+  return {
+    rating: json.rating_number || 0,
+    maxRating: json.max_rank || json.rating_number || 0,
+    problemsSolved: null,
+    contests: null,
+    rank: json.rating || '', // Stars like "3★"
+    globalRank: globalRank && globalRank !== 'Inactive' ? globalRank : null,
+    ratingHistory: null,
+  };
+}
+
+// Loading skeleton for a platform card
+function CardSkeleton() {
+  return (
+    <div className="rounded-xl p-5 border border-beige-200/80 bg-beige-50/50 animate-pulse">
+      <div className="flex items-center gap-2 mb-3">
+        <div className="w-2 h-2 rounded-full bg-beige-300" />
+        <div className="h-4 w-20 bg-beige-200 rounded" />
+      </div>
+      <div className="h-3 w-16 bg-beige-200/60 rounded mb-4" />
+      <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+        <div><div className="h-2 w-10 bg-beige-200/60 rounded mb-1.5" /><div className="h-6 w-14 bg-beige-200 rounded" /></div>
+        <div><div className="h-2 w-10 bg-beige-200/60 rounded mb-1.5" /><div className="h-6 w-14 bg-beige-200 rounded" /></div>
+        <div><div className="h-2 w-10 bg-beige-200/60 rounded mb-1.5" /><div className="h-4 w-10 bg-beige-200 rounded" /></div>
+        <div><div className="h-2 w-10 bg-beige-200/60 rounded mb-1.5" /><div className="h-4 w-10 bg-beige-200 rounded" /></div>
+      </div>
+    </div>
+  );
+}
+
+function RatingChart({ ratingHistory, color }) {
+  const padding = { top: 24, right: 16, bottom: 40, left: 48 };
+  const width = 680;
+  const height = 280;
+  const chartW = width - padding.left - padding.right;
+  const chartH = height - padding.top - padding.bottom;
+
+  if (!ratingHistory || ratingHistory.length < 2) return null;
+
+  const allRatings = ratingHistory.map(r => r.rating);
+  const minR = Math.floor(Math.min(...allRatings) / 100) * 100;
+  const maxR = Math.ceil(Math.max(...allRatings) / 100) * 100;
+  const rangeR = maxR - minR || 1;
+
+  const numPoints = ratingHistory.length;
+  const toX = (i) => padding.left + (i / (numPoints - 1)) * chartW;
+  const toY = (r) => padding.top + (1 - (r - minR) / rangeR) * chartH;
+
+  // Y axis grid lines
+  const ySteps = [];
+  const yIncrement = rangeR > 600 ? 200 : 100;
+  for (let r = minR; r <= maxR; r += yIncrement) {
+    ySteps.push(r);
+  }
+
+  const pathD = ratingHistory.map((pt, i) => {
+    const x = toX(i);
+    const y = toY(pt.rating);
+    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+
+  // Gradient fill path
+  const areaD = `${pathD} L${toX(numPoints - 1).toFixed(1)},${(padding.top + chartH).toFixed(1)} L${toX(0).toFixed(1)},${(padding.top + chartH).toFixed(1)} Z`;
+
+  const [tooltip, setTooltip] = useState(null);
+
+  // Determine which X labels to show
+  const labelStep = numPoints > 12 ? Math.ceil(numPoints / 8) : numPoints > 6 ? 2 : 1;
+
+  return (
+    <div className="relative w-full overflow-x-auto">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="w-full h-auto"
+        style={{ minWidth: '400px' }}
+        onMouseLeave={() => setTooltip(null)}
+      >
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="0.15" />
+            <stop offset="100%" stopColor={color} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Grid lines */}
+        {ySteps.map(r => (
+          <g key={r}>
+            <line
+              x1={padding.left} y1={toY(r)}
+              x2={width - padding.right} y2={toY(r)}
+              stroke="currentColor" className="text-beige-300"
+              strokeWidth="0.5" strokeDasharray="4,4"
+            />
+            <text
+              x={padding.left - 8} y={toY(r) + 4}
+              textAnchor="end" className="text-charcoal-muted/50"
+              fill="currentColor" fontSize="10" fontFamily="Inter, sans-serif"
+            >{r}</text>
+          </g>
+        ))}
+
+        {/* X axis labels */}
+        {ratingHistory.map((pt, i) => {
+          if (i % labelStep !== 0 && i !== numPoints - 1) return null;
+          return (
+            <text
+              key={i} x={toX(i)} y={height - 6}
+              textAnchor="middle" className="text-charcoal-muted/50"
+              fill="currentColor" fontSize="10" fontFamily="Inter, sans-serif"
+            >{pt.date}</text>
+          );
+        })}
+
+        {/* Area fill */}
+        <path d={areaD} fill="url(#areaGrad)" />
+
+        {/* Line */}
+        <path
+          d={pathD} fill="none" stroke={color}
+          strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+        />
+
+        {/* Data points + hover targets */}
+        {ratingHistory.map((pt, i) => (
+          <g key={i}>
+            <circle cx={toX(i)} cy={toY(pt.rating)} r="2.5" fill={color}
+              style={{ opacity: tooltip ? (tooltip.idx === i ? 1 : 0.3) : 0.7 }}
+              className="transition-opacity duration-150"
+            />
+            <circle
+              cx={toX(i)} cy={toY(pt.rating)} r="12" fill="transparent"
+              onMouseEnter={() => setTooltip({ idx: i, ...pt, x: toX(i), y: toY(pt.rating) })}
+              className="cursor-pointer"
+            />
+          </g>
+        ))}
+
+        {/* Hover crosshair */}
+        {tooltip && (
+          <line
+            x1={tooltip.x} y1={padding.top}
+            x2={tooltip.x} y2={padding.top + chartH}
+            stroke={color} strokeWidth="1" strokeDasharray="3,3" opacity="0.3"
+          />
+        )}
+      </svg>
+
+      {/* Tooltip */}
+      {tooltip && (
+        <div
+          className="absolute pointer-events-none bg-charcoal text-white text-[11px] px-3 py-2 rounded-lg shadow-lg max-w-[220px]"
+          style={{
+            left: `${(tooltip.x / width) * 100}%`,
+            top: `${(tooltip.y / height) * 100}%`,
+            transform: `translate(${tooltip.x > width * 0.7 ? '-100%' : '0'}, -130%)`,
+          }}
+        >
+          <p className="font-semibold text-[12px]" style={{ color }}>{tooltip.rating}</p>
+          <p className="text-white/50 text-[10px] mt-0.5">{tooltip.date}{tooltip.contest ? ` - ${tooltip.contest}` : ''}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CompetitiveSection({ competitive }) {
+  const [liveData, setLiveData] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!competitive || competitive.length === 0) return;
+
+    const fetchAll = async () => {
+      const results = {};
+      await Promise.allSettled(
+        competitive.map(async (p) => {
+          try {
+            let stats;
+            if (p.platform === 'LeetCode') stats = await fetchLeetCode(p.handle);
+            else if (p.platform === 'Codeforces') stats = await fetchCodeforces(p.handle);
+            else if (p.platform === 'CodeChef') stats = await fetchCodeChef(p.handle);
+            results[p.platform] = stats;
+          } catch (e) {
+            console.warn(`Failed to fetch ${p.platform} stats:`, e);
+            results[p.platform] = null;
+          }
+        })
+      );
+      setLiveData(results);
+      setLoading(false);
+    };
+
+    fetchAll();
+  }, [competitive]);
+
+  if (!competitive || competitive.length === 0) return null;
+
+  // Find the platform with rating history for the chart (Codeforces)
+  const chartPlatform = competitive.find(p => liveData[p.platform]?.ratingHistory?.length > 1);
+
+  return (
+    <section id="competitive" className="py-20 md:py-24">
+      <div className={CONTENT}>
+        <Reveal>
+          <div className="mb-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-2">Problem Solving</p>
+            <h2 className="font-serif text-3xl sm:text-[2.5rem] font-bold leading-tight">Competitive Programming</h2>
+          </div>
+        </Reveal>
+
+        {/* Platform cards */}
+        <Reveal delay={100}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+            {loading
+              ? competitive.map((p) => <CardSkeleton key={p.platform} />)
+              : competitive.map((p) => {
+                  const stats = liveData[p.platform];
+                  const failed = !stats;
+                  return (
+                    <a
+                      key={p.platform}
+                      href={p.profileUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group rounded-xl p-5 border border-beige-200/80 bg-beige-50/50 hover:border-sage/25 hover:bg-white/60 transition-all duration-300"
+                    >
+                      {/* Platform name */}
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
+                        <span className="text-sm font-bold text-charcoal group-hover:text-sage-dark transition-colors">
+                          {p.platform}
+                        </span>
+                        <svg className="w-3 h-3 text-charcoal-muted/30 group-hover:text-sage ml-auto transition-colors" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/>
+                        </svg>
+                      </div>
+
+                      {/* Handle */}
+                      <p className="text-[12px] text-charcoal-muted/60 mb-4 font-mono">@{p.handle}</p>
+
+                      {failed ? (
+                        <p className="text-[12px] text-charcoal-muted/40 italic">Unable to load stats</p>
+                      ) : (
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                          <div>
+                            <p className="text-[10px] uppercase tracking-wider text-charcoal-muted/40 font-medium">Rating</p>
+                            <p className="text-lg font-bold" style={{ color: p.color }}>
+                              {stats.rating || '-'}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] uppercase tracking-wider text-charcoal-muted/40 font-medium">Max</p>
+                            <p className="text-lg font-bold text-charcoal-muted">{stats.maxRating || '-'}</p>
+                          </div>
+                          {stats.problemsSolved != null && (
+                            <div>
+                              <p className="text-[10px] uppercase tracking-wider text-charcoal-muted/40 font-medium">Solved</p>
+                              <p className="text-sm font-semibold text-charcoal">{stats.problemsSolved}</p>
+                            </div>
+                          )}
+                          {stats.contests != null && (
+                            <div>
+                              <p className="text-[10px] uppercase tracking-wider text-charcoal-muted/40 font-medium">Contests</p>
+                              <p className="text-sm font-semibold text-charcoal">{stats.contests}</p>
+                            </div>
+                          )}
+                          {stats.rank && (
+                            <div>
+                              <p className="text-[10px] uppercase tracking-wider text-charcoal-muted/40 font-medium">Rank</p>
+                              <p className="text-sm font-semibold text-charcoal capitalize">{stats.rank}</p>
+                            </div>
+                          )}
+                          {stats.globalRank && (
+                            <div>
+                              <p className="text-[10px] uppercase tracking-wider text-charcoal-muted/40 font-medium">Global</p>
+                              <p className="text-sm font-semibold text-charcoal">#{stats.globalRank}</p>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </a>
+                  );
+                })
+            }
+          </div>
+        </Reveal>
+
+        {/* Rating chart - shows Codeforces history (the only platform with full history) */}
+        {/* {!loading && chartPlatform && (
+          <Reveal delay={200}>
+            <div className="rounded-xl p-5 sm:p-6 border border-beige-200/80 bg-beige-50/50">
+              <div className="flex items-center justify-between mb-5">
+                <p className="text-[12px] font-semibold text-charcoal-muted uppercase tracking-wider">
+                  {chartPlatform.platform} Rating History
+                </p>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-[2px] rounded-full" style={{ backgroundColor: chartPlatform.color }} />
+                  <span className="text-[10px] text-charcoal-muted/60 font-medium">{chartPlatform.platform}</span>
+                </div>
+              </div>
+              <RatingChart
+                ratingHistory={liveData[chartPlatform.platform].ratingHistory}
+                color={chartPlatform.color}
+              />
+            </div>
+          </Reveal>
+        )} */}
+      </div>
+    </section>
+  );
+}
+
 function ContactSection({ personal }) {
   const socialLinks = [
     personal.email && { href: `mailto:${personal.email}`, icon: Icons.email, label: 'Email' },
@@ -496,6 +874,14 @@ function App() {
         <div className="h-px bg-beige-200/60" />
       </div>
       <ProjectsSection projects={data.projects} />
+      {data.competitive && (
+        <>
+          <div className={CONTENT}>
+            <div className="h-px bg-beige-200/60" />
+          </div>
+          <CompetitiveSection competitive={data.competitive} />
+        </>
+      )}
       <ContactSection personal={data.personal} />
       <Footer name={data.personal.name} />
     </div>
