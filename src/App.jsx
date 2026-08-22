@@ -199,7 +199,7 @@ function Hero({ personal }) {
             >
               <a
                 href={`mailto:${personal.email}`}
-                className="px-6 py-3 bg-sage text-white text-xs sm:text-sm uppercase tracking-widest font-semibold rounded-full hover:bg-sage-dark transition-all duration-300"
+                className="px-7 py-3.5 bg-white text-charcoal text-xs sm:text-sm uppercase tracking-widest font-bold rounded-full hover:bg-sage hover:text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(124,140,110,0.4)] transition-all duration-300"
               >
                 Get in Touch
               </a>
@@ -207,7 +207,7 @@ function Hero({ personal }) {
                 href={personal.github}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-3 border border-white/20 text-xs sm:text-sm uppercase tracking-widest font-semibold rounded-full hover:bg-white/10 transition-all duration-300"
+                className="px-7 py-3.5 border border-white/30 text-xs sm:text-sm uppercase tracking-widest font-semibold rounded-full hover:bg-white/10 hover:border-white/60 transition-all duration-300"
               >
                 View Work
               </a>
@@ -244,14 +244,21 @@ function Hero({ personal }) {
             className="flex-shrink-0 animate-fade-in-up"
             style={{ animationDelay: '200ms' }}
           >
-            <div className="relative">
-              {/* Decorative ring behind photo */}
-              <div className="absolute -inset-3 rounded-full border border-sage/20" />
-              <div className="absolute -inset-6 rounded-full border border-sage/10" />
+            <div className="relative group">
+              {/* Animated decorative rings */}
+              <div className="absolute -inset-3 rounded-full border border-dashed border-sage/25 animate-[spin_20s_linear_infinite] group-hover:border-sage/50 transition-colors duration-500" />
+              <div className="absolute -inset-6 rounded-full border border-dashed border-sage/15 animate-[spin_30s_linear_infinite_reverse] group-hover:border-sage/35 transition-colors duration-500" />
+              <div className="absolute -inset-9 rounded-full border border-sage/8 animate-[pulse_4s_ease-in-out_infinite] group-hover:border-sage/20 transition-colors duration-500" />
+
+              {/* Orbiting dot on the inner ring */}
+              <div className="absolute -inset-3 animate-[spin_8s_linear_infinite]">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-sage rounded-full shadow-[0_0_8px_rgba(124,140,110,0.6)]" />
+              </div>
+
               <img
                 src={personal.photo || '/photo.jpg'}
                 alt={personal.name}
-                className="w-44 h-44 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full object-cover ring-4 ring-sage/30 shadow-2xl"
+                className="w-44 h-44 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full object-cover ring-4 ring-sage/30 shadow-2xl group-hover:ring-sage/50 transition-all duration-500"
                 onError={(e) => {
                   // Fallback to initials if no photo found
                   e.target.style.display = 'none';
