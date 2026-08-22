@@ -305,16 +305,16 @@ function ExperienceSection({ experience }) {
                 <div className="absolute left-0 top-6 bottom-6 w-1 bg-beige-300 rounded-full group-hover:bg-sage transition-colors duration-300" />
 
                 <div className="pl-5 sm:pl-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
-                    <h3 className="text-xl sm:text-2xl font-bold group-hover:text-sage transition-colors">
-                      {exp.role}
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
+                    <h3 className="text-2xl sm:text-3xl font-bold group-hover:text-sage transition-colors">
+                      {exp.company}
                     </h3>
-                    <span className="text-xs uppercase tracking-[0.15em] text-taupe font-semibold bg-beige-100 px-3 py-1 rounded-full w-fit">
+                    <span className="text-xs uppercase tracking-[0.15em] text-taupe font-semibold bg-beige-100 px-3 py-1 rounded-full w-fit mt-1 sm:mt-2 flex-shrink-0">
                       {exp.duration}
                     </span>
                   </div>
 
-                  <p className="text-sage font-semibold mb-4">{exp.company}</p>
+                  <p className="text-sage font-semibold text-sm sm:text-base mb-4">{exp.role}</p>
                   <p className="text-charcoal-muted leading-relaxed text-sm sm:text-base mb-4">{exp.description}</p>
 
                   {exp.highlights && exp.highlights.length > 0 && (
