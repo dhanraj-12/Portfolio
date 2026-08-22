@@ -4,9 +4,11 @@
     "title": "Software Developer",
     "tagline": "Building things that matter.",
     "bio": "B.Tech IT student and Software Developer Intern passionate about building scalable web applications, backend services, and high-performance systems.",
+    "photo": "/photo.jpg",
     "email": "dj004786@gmail.com",
     "github": "https://github.com/dhanraj-12",
     "linkedin": "https://linkedin.com",
+    "x": "https://x.com",
     "resume": "/resume.pdf"
   },
   "experience": [
