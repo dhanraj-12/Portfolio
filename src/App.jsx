@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 
 // ---- Utilities ----
 
+// Consistent content column width used across all sections
+const CONTENT = 'max-w-[720px] w-full mx-auto px-6';
+
 // Hook to add 'visible' class when element scrolls into view
 function useReveal() {
   const ref = useRef(null);
@@ -115,43 +118,47 @@ function Navbar({ name }) {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6 flex justify-between items-center">
-        <a href="#" className="font-serif text-lg text-white font-semibold tracking-wide">
-          {name.split(' ')[0]}
-          <span className="text-sage-light">.</span>
-        </a>
+      <div className={CONTENT}>
+        <div className="flex justify-between items-center">
+          <a href="#" className="font-serif text-lg text-white font-semibold tracking-wide">
+            {name.split(' ')[0]}
+            <span className="text-sage-light">.</span>
+          </a>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex gap-8 text-sm uppercase tracking-widest text-white/80 font-medium">
-          {navLinks.map(l => (
-            <a key={l.href} href={l.href} className="hover:text-sage-light transition-colors">{l.label}</a>
-          ))}
+          {/* Desktop nav */}
+          <div className="hidden md:flex gap-8 text-sm uppercase tracking-widest text-white/80 font-medium">
+            {navLinks.map(l => (
+              <a key={l.href} href={l.href} className="hover:text-sage-light transition-colors">{l.label}</a>
+            ))}
+          </div>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden text-white/80 hover:text-white transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle navigation"
+          >
+            {mobileOpen ? Icons.close : Icons.menu}
+          </button>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-white/80 hover:text-white transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation"
-        >
-          {mobileOpen ? Icons.close : Icons.menu}
-        </button>
       </div>
 
       {/* Mobile dropdown */}
       {mobileOpen && (
         <div className="md:hidden bg-charcoal/95 backdrop-blur-sm border-t border-white/10 mt-2">
-          <div className="flex flex-col px-6 py-4 gap-4 text-sm uppercase tracking-widest text-white/80 font-medium">
-            {navLinks.map(l => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="hover:text-sage-light transition-colors py-2"
-                onClick={() => setMobileOpen(false)}
-              >
-                {l.label}
-              </a>
-            ))}
+          <div className={CONTENT}>
+            <div className="flex flex-col py-4 gap-4 text-sm uppercase tracking-widest text-white/80 font-medium">
+              {navLinks.map(l => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="hover:text-sage-light transition-colors py-2"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -167,111 +174,96 @@ function Hero({ personal }) {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-sage/8 rounded-full blur-[120px] -translate-y-1/4 translate-x-1/4" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-taupe/5 rounded-full blur-[100px] translate-y-1/4 -translate-x-1/4" />
 
-      <div className="relative max-w-5xl mx-auto px-6 py-24 md:py-32 w-full">
-        <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
+      <div className={`relative py-24 md:py-32 ${CONTENT}`}>
+        {/* Photo centered on top */}
+        <div className="flex justify-center mb-10 animate-fade-in-up">
+          <div className="relative group">
+            {/* Animated decorative rings */}
+            <div className="absolute -inset-3 rounded-full border border-dashed border-sage/25 animate-[spin_20s_linear_infinite] group-hover:border-sage/50 transition-colors duration-500" />
+            <div className="absolute -inset-6 rounded-full border border-dashed border-sage/15 animate-[spin_30s_linear_infinite_reverse] group-hover:border-sage/35 transition-colors duration-500" />
+            <div className="absolute -inset-9 rounded-full border border-sage/8 animate-[pulse_4s_ease-in-out_infinite] group-hover:border-sage/20 transition-colors duration-500" />
 
-          {/* Left: Text content */}
-          <div className="flex-1 text-center md:text-left">
-            <p className="text-sage-light text-xs sm:text-sm uppercase tracking-[0.3em] mb-5 font-semibold animate-fade-in-up">
-              {personal.title}
-            </p>
-            <h1
-              className="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold mb-5 leading-[1.08] animate-fade-in-up"
-              style={{ animationDelay: '100ms' }}
-            >
-              {personal.name}
-            </h1>
-            <div
-              className="w-12 h-[3px] bg-sage mb-6 animate-fade-in-up mx-auto md:mx-0 rounded-full"
-              style={{ animationDelay: '200ms' }}
-            />
-            <p
-              className="text-base sm:text-lg md:text-xl text-white/60 max-w-lg leading-relaxed font-light mb-8 animate-fade-in-up mx-auto md:mx-0"
-              style={{ animationDelay: '300ms' }}
-            >
-              {personal.tagline || personal.bio}
-            </p>
-
-            {/* CTA buttons */}
-            <div
-              className="flex flex-wrap justify-center md:justify-start gap-3 animate-fade-in-up"
-              style={{ animationDelay: '400ms' }}
-            >
-              <a
-                href={`mailto:${personal.email}`}
-                className="px-7 py-3.5 bg-white text-charcoal text-xs sm:text-sm uppercase tracking-widest font-bold rounded-full hover:bg-sage hover:text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(124,140,110,0.4)] transition-all duration-300"
-              >
-                Get in Touch
-              </a>
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="noreferrer"
-                className="px-7 py-3.5 border border-white/30 text-xs sm:text-sm uppercase tracking-widest font-semibold rounded-full hover:bg-white/10 hover:border-white/60 transition-all duration-300"
-              >
-                View Work
-              </a>
+            {/* Orbiting dot */}
+            <div className="absolute -inset-3 animate-[spin_8s_linear_infinite]">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-sage rounded-full shadow-[0_0_8px_rgba(124,140,110,0.6)]" />
             </div>
 
-            {/* Social icons row */}
-            <div
-              className="flex justify-center md:justify-start gap-4 mt-8 animate-fade-in-up"
-              style={{ animationDelay: '500ms' }}
-            >
-              {personal.github && (
-                <a href={personal.github} target="_blank" rel="noreferrer" className="text-white/40 hover:text-sage-light transition-colors" aria-label="GitHub">
-                  {Icons.github}
-                </a>
-              )}
-              {personal.linkedin && (
-                <a href={personal.linkedin} target="_blank" rel="noreferrer" className="text-white/40 hover:text-sage-light transition-colors" aria-label="LinkedIn">
-                  {Icons.linkedin}
-                </a>
-              )}
-              {personal.x && (
-                <a href={personal.x} target="_blank" rel="noreferrer" className="text-white/40 hover:text-sage-light transition-colors" aria-label="X">
-                  {Icons.x}
-                </a>
-              )}
-              <a href={`mailto:${personal.email}`} className="text-white/40 hover:text-sage-light transition-colors" aria-label="Email">
-                {Icons.email}
-              </a>
+            <img
+              src={personal.photo || '/photo.jpg'}
+              alt={personal.name}
+              className="w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full object-cover ring-4 ring-sage/30 shadow-2xl group-hover:ring-sage/50 transition-all duration-500"
+              onError={(e) => {
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'flex';
+              }}
+            />
+            {/* Initials fallback */}
+            <div className="w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full bg-sage/20 items-center justify-center text-4xl md:text-5xl font-serif font-bold text-sage-light hidden">
+              {personal.name.split(' ').map(n => n[0]).join('')}
             </div>
           </div>
+        </div>
 
-          {/* Right: Photo */}
-          <div
-            className="flex-shrink-0 animate-fade-in-up"
-            style={{ animationDelay: '200ms' }}
+        {/* Text content - centered */}
+        <div className="text-center">
+          <p className="text-sage-light text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 font-semibold animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+            {personal.title}
+          </p>
+          <h1
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-[1.08] animate-fade-in-up"
+            style={{ animationDelay: '150ms' }}
           >
-            <div className="relative group">
-              {/* Animated decorative rings */}
-              <div className="absolute -inset-3 rounded-full border border-dashed border-sage/25 animate-[spin_20s_linear_infinite] group-hover:border-sage/50 transition-colors duration-500" />
-              <div className="absolute -inset-6 rounded-full border border-dashed border-sage/15 animate-[spin_30s_linear_infinite_reverse] group-hover:border-sage/35 transition-colors duration-500" />
-              <div className="absolute -inset-9 rounded-full border border-sage/8 animate-[pulse_4s_ease-in-out_infinite] group-hover:border-sage/20 transition-colors duration-500" />
+            {personal.name}
+          </h1>
+          <div
+            className="w-12 h-[3px] bg-sage mb-6 animate-fade-in-up mx-auto rounded-full"
+            style={{ animationDelay: '200ms' }}
+          />
+          <p
+            className="text-base sm:text-lg text-white/60 max-w-md mx-auto leading-relaxed font-light mb-8 animate-fade-in-up"
+            style={{ animationDelay: '250ms' }}
+          >
+            {personal.tagline || personal.bio}
+          </p>
 
-              {/* Orbiting dot on the inner ring */}
-              <div className="absolute -inset-3 animate-[spin_8s_linear_infinite]">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-sage rounded-full shadow-[0_0_8px_rgba(124,140,110,0.6)]" />
-              </div>
+          {/* CTA buttons */}
+          <div className="flex flex-wrap justify-center gap-3 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+            <a
+              href={`mailto:${personal.email}`}
+              className="px-7 py-3.5 bg-white text-charcoal text-xs sm:text-sm uppercase tracking-widest font-bold rounded-full hover:bg-sage hover:text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(124,140,110,0.4)] transition-all duration-300"
+            >
+              Get in Touch
+            </a>
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noreferrer"
+              className="px-7 py-3.5 border border-white/30 text-xs sm:text-sm uppercase tracking-widest font-semibold rounded-full hover:bg-white/10 hover:border-white/60 transition-all duration-300"
+            >
+              View Work
+            </a>
+          </div>
 
-              <img
-                src={personal.photo || '/photo.jpg'}
-                alt={personal.name}
-                className="w-44 h-44 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full object-cover ring-4 ring-sage/30 shadow-2xl group-hover:ring-sage/50 transition-all duration-500"
-                onError={(e) => {
-                  // Fallback to initials if no photo found
-                  e.target.style.display = 'none';
-                  e.target.nextSibling.style.display = 'flex';
-                }}
-              />
-              {/* Initials fallback */}
-              <div
-                className="w-44 h-44 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full bg-sage/20 items-center justify-center text-5xl md:text-6xl font-serif font-bold text-sage-light hidden"
-              >
-                {personal.name.split(' ').map(n => n[0]).join('')}
-              </div>
-            </div>
+          {/* Social icons row */}
+          <div className="flex justify-center gap-4 mt-8 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+            {personal.github && (
+              <a href={personal.github} target="_blank" rel="noreferrer" className="text-white/40 hover:text-sage-light transition-colors" aria-label="GitHub">
+                {Icons.github}
+              </a>
+            )}
+            {personal.linkedin && (
+              <a href={personal.linkedin} target="_blank" rel="noreferrer" className="text-white/40 hover:text-sage-light transition-colors" aria-label="LinkedIn">
+                {Icons.linkedin}
+              </a>
+            )}
+            {personal.x && (
+              <a href={personal.x} target="_blank" rel="noreferrer" className="text-white/40 hover:text-sage-light transition-colors" aria-label="X">
+                {Icons.x}
+              </a>
+            )}
+            <a href={`mailto:${personal.email}`} className="text-white/40 hover:text-sage-light transition-colors" aria-label="Email">
+              {Icons.email}
+            </a>
           </div>
         </div>
       </div>
@@ -289,15 +281,15 @@ function Hero({ personal }) {
 function ExperienceSection({ experience }) {
   return (
     <section id="experience" className="py-20 md:py-28">
-      <div className="max-w-5xl mx-auto px-6">
+      <div className={CONTENT}>
         <Reveal>
           <div className="flex items-center gap-4 mb-14">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold whitespace-nowrap">Experience</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold whitespace-nowrap">Experience</h2>
             <div className="flex-1 h-px bg-beige-300" />
           </div>
         </Reveal>
 
-        <div className="space-y-10">
+        <div className="space-y-8">
           {experience.map((exp, idx) => (
             <Reveal key={idx} delay={idx * 100}>
               <div className="group relative bg-white/60 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-beige-200 hover:border-sage/40 hover:shadow-md transition-all duration-300">
@@ -306,7 +298,7 @@ function ExperienceSection({ experience }) {
 
                 <div className="pl-5 sm:pl-6">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
-                    <h3 className="text-2xl sm:text-3xl font-bold transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-bold group-hover:text-sage transition-colors">
                       {exp.company}
                     </h3>
                     <span className="text-xs uppercase tracking-[0.15em] text-taupe font-semibold bg-beige-100 px-3 py-1 rounded-full w-fit mt-1 sm:mt-2 flex-shrink-0">
@@ -340,29 +332,29 @@ function ExperienceSection({ experience }) {
 function ProjectsSection({ projects }) {
   return (
     <section id="projects" className="py-20 md:py-28 bg-beige-50">
-      <div className="max-w-5xl mx-auto px-6">
+      <div className={CONTENT}>
         <Reveal>
           <div className="flex items-center gap-4 mb-14">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold whitespace-nowrap">Projects</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold whitespace-nowrap">Projects</h2>
             <div className="flex-1 h-px bg-beige-300" />
           </div>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="space-y-6">
           {projects.map((proj, idx) => (
             <Reveal key={idx} delay={idx * 120}>
-              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-beige-200 hover:border-sage/40 hover:shadow-lg transition-all duration-300 group h-full flex flex-col">
+              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-beige-200 hover:border-sage/40 hover:shadow-lg transition-all duration-300 group">
                 {/* Header: number + name */}
-                <div className="flex items-start gap-4 mb-4">
-                  <span className="text-4xl sm:text-5xl font-serif text-beige-300 font-bold leading-none select-none group-hover:text-sage/30 transition-colors">
+                <div className="flex items-start gap-4 mb-3">
+                  <span className="text-4xl font-serif text-beige-300 font-bold leading-none select-none group-hover:text-sage/30 transition-colors">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold mt-2 group-hover:text-sage transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold mt-1.5 group-hover:text-sage transition-colors">
                     {proj.name}
                   </h3>
                 </div>
 
-                <p className="text-charcoal-muted text-sm leading-relaxed mb-5 flex-1">
+                <p className="text-charcoal-muted text-sm leading-relaxed mb-5">
                   {proj.description}
                 </p>
 
@@ -423,10 +415,10 @@ function ContactSection({ personal }) {
 
   return (
     <section id="contact" className="py-20 md:py-28 bg-charcoal text-white">
-      <div className="max-w-3xl mx-auto px-6 text-center">
+      <div className={`${CONTENT} text-center`}>
         <Reveal>
           <p className="text-sage-light text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 font-semibold">Contact</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-6">Let's Connect</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-6">Let's Connect</h2>
           <p className="text-white/50 max-w-md mx-auto mb-10 leading-relaxed text-sm sm:text-base">
             {personal.bio}
           </p>
