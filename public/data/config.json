@@ -25,6 +25,20 @@
   ],
   "projects": [
     {
+      "name": "Aegis",
+      "description": "A high-performance decentralized distributed rate limiter built in Go, designed to eliminate the latency and single-point-of-failure issues of centralized Redis-backed rate limiting architectures.",
+      "tech": ["Go", "CRDT", "G-Counter", "UDP Gossip", "Protocol Buffers", "Sliding Window", "Reverse Proxy"],
+      "github": "https://github.com/dhanraj-12/Aegis",
+      "live": ""
+    },
+    {
+      "name": "Textbook RAG",
+      "description": "A retrieval-augmented generation pipeline for querying textbooks using hierarchical document chunking, semantic embeddings, hybrid retrieval, and context-aware search.",
+      "tech": ["Python", "RAG", "LangChain", "BGE-M3", "ChromaDB", "BM25", "Hugging Face"],
+      "github": "https://github.com/dhanraj-12/RAG",
+      "live": ""
+    },
+    {
       "name": "Uploadify",
       "description": "A full-stack video collaboration platform enabling seamless workflows between creators and editors.",
       "tech": ["MERN", "Amazon S3", "Google OAuth", "YouTube Data API", "JWT"],
@@ -36,13 +50,6 @@
       "description": "A real-time multi-client chat application built in C++ with room-based communication, message encryption, and concurrent client handling.",
       "tech": ["C++", "POSIX Sockets", "TCP/IP", "Multithreading", "Caesar Cipher"],
       "github": "https://github.com/dhanraj-12/ShellChat",
-      "live": ""
-    },
-    {
-      "name": "Textbook RAG",
-      "description": "A retrieval-augmented generation pipeline for querying textbooks using hierarchical document chunking, semantic embeddings, hybrid retrieval, and context-aware search.",
-      "tech": ["Python", "RAG", "LangChain", "BGE-M3", "ChromaDB", "BM25", "Hugging Face"],
-      "github": "https://github.com/dhanraj-12/RAG",
       "live": ""
     }
   ],
