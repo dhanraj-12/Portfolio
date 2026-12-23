@@ -1,10 +1,14 @@
 {
   "personal": {
     "name": "Dhanraj Jadhav",
-    "title": "Software Developer",
-    "tagline": "Building things that matter.",
-    "bio": "B.Tech IT student and Software Developer Intern passionate about building scalable web applications, backend services, and high-performance systems.",
-    "photo": "/photo.jpg",
+    "title": "Software Engineer",
+    "subtitle": "Backend (Go / Node.js) · Distributed Systems · Full-Stack",
+    "tagline": "Engineering low-latency backend systems, distributed infrastructure, and clean full-stack applications.",
+    "bio": "B.Tech IT student at Walchand College of Engineering, Sangli, incoming Graduate Trainee Engineer and former Software Developer Intern at UBS. Focused on Go, distributed systems, full-stack web engineering, and DevOps.",
+    "location": "Pune, India",
+    "availability": "Incoming Graduate Trainee Engineer @ UBS",
+    "photo": "/photo.webp",
+    "resume": "/resume.pdf",
     "email": "dj004786@gmail.com",
     "github": "https://github.com/dhanraj-12",
     "linkedin": "https://www.linkedin.com/in/dhanraj-jadhav-473451291/",
@@ -13,42 +17,116 @@
   "experience": [
     {
       "company": "UBS",
+      "role": "Graduate Trainee Engineer",
+      "status": "Upcoming",
+      "duration": "Upcoming",
+      "description": "Returning full-time to UBS as a Graduate Trainee Engineer following completion of the summer Software Developer Internship on the Report Engineering Platform.",
+      "highlights": [
+        "Selected for full-time Graduate Trainee Engineer role after internship completion",
+        "Focusing on scalable backend services, automated engineering workflows, and modern web platforms"
+      ]
+    },
+    {
+      "company": "UBS",
       "role": "Software Developer Intern",
+      "status": "Completed",
       "duration": "Jun 2026 - Jul 2026",
       "description": "Contributed to a Report Engineering Platform that automates dynamic report generation through configuration-driven workflows. Developed React-based frontend applications with complex state management and data visualization, and built backend services using Python FastAPI and REST APIs for large-scale report generation.",
       "highlights": [
-        "Built config-driven report generation workflows",
-        "Developed React frontends with complex state management",
-        "Built Python FastAPI backend services and REST APIs"
+        "Built configuration-driven report generation workflows to automate dynamic enterprise reporting",
+        "Developed React frontends with complex state management and interactive data visualizations",
+        "Built Python FastAPI backend services and REST APIs for large-scale report generation"
       ]
+    }
+  ],
+  "education": {
+    "institution": "Walchand College of Engineering, Sangli",
+    "degree": "Bachelor of Technology in Information Technology",
+    "focus": "Distributed Systems, Operating Systems, Data Structures & Algorithms, DBMS, Computer Networks"
+  },
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Go", "C++", "C", "Python", "TypeScript", "JavaScript", "Java"]
+    },
+    {
+      "category": "Backend & Databases",
+      "items": ["Node.js", "Express.js", "FastAPI", "PostgreSQL", "MongoDB", "Redis", "Protocol Buffers"]
+    },
+    {
+      "category": "Full-Stack Web",
+      "items": ["React", "Tailwind CSS", "Vite", "REST APIs", "JWT & Google OAuth"]
+    },
+    {
+      "category": "DevOps, Cloud & AI",
+      "items": ["Docker", "Kubernetes", "AWS (S3, EC2, RDS)", "Linux & Bash", "Git & CI/CD", "RAG / LangChain"]
     }
   ],
   "projects": [
     {
       "name": "Aegis",
-      "description": "A high-performance decentralized distributed rate limiter built in Go, designed to eliminate the latency and single-point-of-failure issues of centralized Redis-backed rate limiting architectures.",
-      "tech": ["Go", "CRDT", "G-Counter", "UDP Gossip", "Protocol Buffers", "Sliding Window", "Reverse Proxy"],
+      "tagline": "Decentralized Distributed Rate Limiter & Adaptive Load-Shedding Proxy",
+      "featured": true,
+      "description": "A high-performance, decentralized distributed rate limiter and reverse proxy built in Go, designed to eliminate the network latency and single-point-of-failure bottlenecks of centralized Redis-backed architectures.",
+      "highlights": [
+        "Evaluates velocity limits purely in-memory in under 50 microseconds using Sliding Window CRDT G-Counters",
+        "Synchronizes cluster state asynchronously across peer nodes via UDP gossip and Protocol Buffers",
+        "Combines cluster-wide rate limiting (HTTP 429) with TCP Vegas adaptive concurrency load shedding (HTTP 503)"
+      ],
+      "metrics": [
+        { "label": "Throughput", "value": "7.5x vs Redis" },
+        { "label": "p99 Latency", "value": "95.7% Lower" },
+        { "label": "Critical Path", "value": "0 Network Hops" }
+      ],
+      "tech": ["Go", "CRDT G-Counter", "UDP Gossip", "Protocol Buffers", "TCP Vegas", "Reverse Proxy", "Docker"],
       "github": "https://github.com/dhanraj-12/Aegis",
-      "live": ""
+      "live": "https://aegis-website-weld.vercel.app/"
     },
     {
       "name": "Textbook RAG",
-      "description": "A retrieval-augmented generation pipeline for querying textbooks using hierarchical document chunking, semantic embeddings, hybrid retrieval, and context-aware search.",
-      "tech": ["Python", "RAG", "LangChain", "BGE-M3", "ChromaDB", "BM25", "Hugging Face"],
+      "tagline": "Multimodal Retrieval-Augmented Generation with Verifiable Citations",
+      "description": "A full-stack RAG pipeline for querying textbook knowledge bases that returns grounded answers along with verifiable chapter, section, and page-number references.",
+      "highlights": [
+        "5-step pipeline using HyDE query expansion, hybrid BM25 + ChromaDB retrieval with Reciprocal Rank Fusion, and cross-encoder reranking",
+        "Parent-child chunk indexing with BGE-M3 embeddings, Redis worker queues, Express/TypeScript + MongoDB + AWS S3 backend, and React UI"
+      ],
+      "tech": ["Python", "LangChain", "BGE-M3", "ChromaDB", "BM25", "Redis", "TypeScript", "React", "AWS S3"],
       "github": "https://github.com/dhanraj-12/RAG",
       "live": ""
     },
     {
+      "name": "MoSPIHub",
+      "tagline": "Survey & Microdata Query Portal with Go Ingestion Worker",
+      "description": "A survey and microdata management portal built for MoSPI datasets (PLFS/HHRV/HHFV), pairing natural-language query resolution with high-throughput asynchronous CSV ingestion.",
+      "highlights": [
+        "Dedicated Go CSV worker service processing Redis job queues into AWS RDS PostgreSQL",
+        "Express TypeScript API with Prisma, MongoDB metadata catalog, AWS S3 storage, React frontend, and automated EC2 CI/CD"
+      ],
+      "tech": ["Go", "TypeScript", "Express", "PostgreSQL", "Redis", "MongoDB", "Prisma", "AWS S3", "React"],
+      "github": "https://github.com/dhanraj-12/MoSPIHub",
+      "live": ""
+    },
+    {
       "name": "Uploadify",
-      "description": "A full-stack video collaboration platform enabling seamless workflows between creators and editors.",
-      "tech": ["MERN", "Amazon S3", "Google OAuth", "YouTube Data API", "JWT"],
+      "tagline": "Creator-Editor Video Collaboration & YouTube Publishing Platform",
+      "description": "A full-stack video collaboration platform enabling structured workflows between YouTube creators and video editors from raw upload to final channel publishing.",
+      "highlights": [
+        "Role-based dashboards for creators and editors backed by Amazon S3 video storage",
+        "Google OAuth authentication, creator review verification, and automated publishing via YouTube Data API"
+      ],
+      "tech": ["MongoDB", "Express", "React", "Node.js", "Amazon S3", "Google OAuth", "YouTube Data API", "JWT"],
       "github": "https://github.com/dhanraj-12/Uploadify",
       "live": ""
     },
     {
       "name": "ShellChat",
-      "description": "A real-time multi-client chat application built in C++ with room-based communication, message encryption, and concurrent client handling.",
-      "tech": ["C++", "POSIX Sockets", "TCP/IP", "Multithreading", "Caesar Cipher"],
+      "tagline": "Multithreaded TCP/IP Room-Based Chat Server in C++",
+      "description": "A real-time multi-client chatroom server and terminal client built in C++ with dynamic public/private rooms and concurrent client handling.",
+      "highlights": [
+        "Supports public room discovery, key-protected private rooms, and real-time room message broadcasting",
+        "Built on POSIX TCP/IP sockets with thread-per-client concurrency and mutex-synchronized room state"
+      ],
+      "tech": ["C++", "POSIX Sockets", "TCP/IP", "std::thread", "Mutex"],
       "github": "https://github.com/dhanraj-12/ShellChat",
       "live": ""
     }
@@ -58,19 +136,38 @@
       "platform": "LeetCode",
       "handle": "dhanraj11",
       "profileUrl": "https://leetcode.com/u/dhanraj11",
-      "color": "#F89F1B"
+      "color": "#C26D0A",
+      "fallback": {
+        "rating": 1767,
+        "maxRating": 1767,
+        "problemsSolved": 676,
+        "contests": 24,
+        "rank": "Top 10.0%"
+      }
     },
     {
       "platform": "Codeforces",
       "handle": "dhanraj_12",
       "profileUrl": "https://codeforces.com/profile/dhanraj_12",
-      "color": "#318CE7"
+      "color": "#1E6AA8",
+      "fallback": {
+        "rating": 1492,
+        "maxRating": 1492,
+        "contests": 33,
+        "rank": "Specialist"
+      }
     },
     {
       "platform": "CodeChef",
       "handle": "dhanraj_99",
       "profileUrl": "https://www.codechef.com/users/dhanraj_99",
-      "color": "#5B4638"
+      "color": "#6B4F3B",
+      "fallback": {
+        "rating": 1610,
+        "maxRating": 1667,
+        "rank": "3★",
+        "globalRank": "13974"
+      }
     }
   ]
 }

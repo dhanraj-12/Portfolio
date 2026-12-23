@@ -8,39 +8,31 @@ export default {
     extend: {
       colors: {
         beige: {
-          50: '#FDFBF7',
-          100: '#F5F0E8',
-          200: '#EBE5DA',
-          300: '#DCD4C4',
-          400: '#C4B9A6',
+          50: '#FCF9F3',
+          100: '#F7F3EA',
+          200: '#F2ECE0',
+          300: '#DDD4C3',
+          400: '#CFC5B2',
         },
         charcoal: {
-          DEFAULT: '#1C1C1C',
-          light: '#2A2A2A',
-          muted: '#4A4A4A',
+          DEFAULT: '#161615',
+          light: '#2A2A27',
+          muted: '#4A4741',
         },
         sage: {
-          DEFAULT: '#7C8C6E',
-          light: '#A3B19B',
-          dark: '#5A6B4E',
+          DEFAULT: '#3F5936',
+          light: '#9BB490',
+          dark: '#32472B',
         },
         taupe: {
-          DEFAULT: '#8B7E74',
-          light: '#A89E94',
+          DEFAULT: '#6C665C',
+          light: '#8E8577',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
-      },
-      keyframes: {
-        'fade-in-up': {
-          '0%': { opacity: '0', transform: 'translateY(24px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
