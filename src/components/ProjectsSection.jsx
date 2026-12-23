@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { CONTAINER, Icons, Reveal, SectionHeader } from './Icons';
 
 function ProjectLinks({ proj }) {
@@ -55,7 +55,14 @@ function FeaturedProjectCard({ proj }) {
             )}
           </div>
 
-          <ProjectLinks proj={proj} />
+          <div className="flex flex-col lg:items-end gap-2 flex-shrink-0">
+            <ProjectLinks proj={proj} />
+            {proj.liveNote && (
+              <p className="font-mono text-[11.5px] text-[#6C665C] lg:text-right">
+                {proj.liveNote}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 pt-6 items-start">
@@ -112,13 +119,34 @@ function FeaturedProjectCard({ proj }) {
 }
 
 /**
- * Projects section rendering a flagship spotlight card followed by a balanced 2-column grid.
+ * Projects section with category filter pills, flagship spotlight card, and 2-column grid.
  */
 export function ProjectsSection({ projects }) {
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const categories = useMemo(() => {
+    if (!projects) return ['All'];
+    const set = new Set(['All']);
+    for (const p of projects) {
+      if (Array.isArray(p.categories)) {
+        p.categories.forEach((c) => set.add(c));
+      }
+    }
+    return Array.from(set);
+  }, [projects]);
+
+  const filtered = useMemo(() => {
+    if (!projects) return [];
+    if (activeCategory === 'All') return projects;
+    return projects.filter(
+      (p) => Array.isArray(p.categories) && p.categories.includes(activeCategory)
+    );
+  }, [projects, activeCategory]);
+
   if (!projects || projects.length === 0) return null;
 
-  const featured = projects.find((p) => p.featured) || projects[0];
-  const rest = projects.filter((p) => p !== featured);
+  const featured = filtered.find((p) => p.featured);
+  const rest = filtered.filter((p) => p !== featured);
 
   return (
     <section id="projects" className="py-16 sm:py-20 lg:py-24 bg-[#F7F3EA] border-t border-[#E4DCCB]">
@@ -131,19 +159,46 @@ export function ProjectsSection({ projects }) {
           />
         </Reveal>
 
+        {/* Category Filter Tabs */}
+        {categories.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
+            {categories.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-[13.5px] font-medium transition-all duration-200 border ${
+                    active
+                      ? 'bg-[#161615] text-[#FCF9F3] border-[#161615] shadow-sm'
+                      : 'bg-white text-[#4A4741] border-[#DDD4C3] hover:border-[#3F5936] hover:text-[#161615]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {featured && <FeaturedProjectCard proj={featured} />}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {rest.map((proj, idx) => {
+          {rest.map((proj) => {
             const tags = Array.isArray(proj.tech) ? proj.tech : proj.tech.split(', ');
+            const indexNum = projects.indexOf(proj) + 1;
+
             return (
-              <Reveal key={proj.name} delay={idx * 70}>
+              <Reveal key={proj.name}>
                 <article className="h-full flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-white border border-[#DDD4C3] shadow-sm hover:border-[#3F5936]/60 hover:shadow-md transition-all duration-300">
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-2">
                       <div>
                         <span className="font-mono text-xs font-semibold text-[#6C665C]">
-                          0{idx + 2}
+                          {String(indexNum).padStart(2, '0')}
                         </span>
                         <h3 className="font-serif text-[1.45rem] font-bold text-[#161615] leading-snug">
                           {proj.name}
@@ -161,6 +216,35 @@ export function ProjectsSection({ projects }) {
                     <p className="text-[#4A4741] text-[15.5px] leading-[1.68] mb-4">
                       {proj.description}
                     </p>
+
+                    {proj.pipeline && proj.pipeline.length > 0 && (
+                      <div className="mb-4 p-3.5 rounded-xl bg-[#F7F3EA] border border-[#E2D9C8]">
+                        <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#6C665C] font-semibold mb-2">
+                          Architecture Pipeline
+                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-mono text-[#161615]">
+                          {proj.pipeline.map((step, i) => (
+                            <React.Fragment key={step}>
+                              <span className="px-2 py-0.5 rounded bg-white border border-[#DDD4C3] font-medium">
+                                {step}
+                              </span>
+                              {i < proj.pipeline.length - 1 && (
+                                <svg
+                                  className="w-3.5 h-3.5 text-[#3F5936] flex-shrink-0"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  viewBox="0 0 24 24"
+                                  aria-hidden="true"
+                                >
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                </svg>
+                              )}
+                            </React.Fragment>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {proj.highlights && proj.highlights.length > 0 && (
                       <ul className="space-y-2 mb-5 pt-3 border-t border-[#EAE2D3]">

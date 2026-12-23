@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CONTAINER, Icons, ResumeButton } from './Icons';
+import { CONTAINER, CopyEmailButton, Icons, ResumeButton } from './Icons';
 
 /**
  * Editorial warm-beige hero with high-contrast charcoal typography,
@@ -75,7 +75,7 @@ export function Hero({ personal, education }) {
               <ResumeButton resume={personal.resume} name={personal.name} />
             </div>
 
-            {/* Social Row */}
+            {/* Social & Quick Copy Row */}
             <div className="flex flex-wrap items-center gap-2.5">
               {socials.map((link) => (
                 <a
@@ -90,6 +90,7 @@ export function Hero({ personal, education }) {
                   <span>{link.label}</span>
                 </a>
               ))}
+              <CopyEmailButton email={personal.email} />
             </div>
           </div>
 

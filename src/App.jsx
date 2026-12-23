@@ -45,10 +45,17 @@ function App() {
       <Navbar name={data.personal.name} email={data.personal.email} />
       <main>
         <Hero personal={data.personal} education={data.education} />
-        <ExperienceSection experience={data.experience} education={data.education} />
+        <ExperienceSection
+          experience={data.experience}
+          education={data.education}
+          leadership={data.leadership}
+        />
         <ProjectsSection projects={data.projects} />
         <SkillsSection skills={data.skills} />
-        <CompetitiveSection competitive={data.competitive} />
+        <CompetitiveSection
+          competitive={data.competitive}
+          achievements={data.achievements}
+        />
         <ContactSection personal={data.personal} />
       </main>
       <Footer name={data.personal.name} />

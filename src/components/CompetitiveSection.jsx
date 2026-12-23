@@ -95,7 +95,7 @@ function CardSkeleton() {
 /**
  * Competitive programming platform cards unified with the main sage/charcoal palette.
  */
-export function CompetitiveSection({ competitive }) {
+export function CompetitiveSection({ competitive, achievements }) {
   const [liveData, setLiveData] = useState({});
   const [loading, setLoading] = useState(true);
 
@@ -141,11 +141,34 @@ export function CompetitiveSection({ competitive }) {
       <div className={CONTAINER}>
         <Reveal>
           <SectionHeader
-            eyebrow="Problem Solving"
-            title="Competitive Programming"
-            description="Algorithms, data structures, and timed contest rankings across major competitive platforms."
+            eyebrow="Problem Solving & Recognition"
+            title="Competitive Programming & Achievements"
+            description="Algorithms, data structures, timed contest rankings, and finalist results across engineering competitions."
           />
         </Reveal>
+
+        {achievements && achievements.length > 0 && (
+          <Reveal delay={60}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              {achievements.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl p-5 bg-white border border-[#DDD4C3] shadow-sm"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6C665C] font-semibold mb-1">
+                    {item.label}
+                  </p>
+                  <p className="font-serif text-xl sm:text-[1.35rem] font-bold text-[#3F5936] leading-snug mb-1">
+                    {item.value}
+                  </p>
+                  <p className="text-[13.5px] text-[#4A4741] leading-snug">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        )}
 
         <Reveal delay={80}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

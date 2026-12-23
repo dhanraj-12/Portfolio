@@ -1,5 +1,5 @@
 import React from 'react';
-import { CONTAINER, Icons, ResumeButton, Reveal } from './Icons';
+import { CONTAINER, CopyEmailButton, Icons, ResumeButton, Reveal } from './Icons';
 
 /**
  * Unified warm-editorial contact CTA section matching the page surface.
@@ -48,15 +48,20 @@ export function ContactSection({ personal }) {
                 Open to conversations around distributed systems, backend engineering, full-stack architecture, and interesting technical problems.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={`mailto:${personal.email}`}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#161615] text-[#FCF9F3] text-[14.5px] font-semibold hover:bg-[#2E2D2A] shadow-sm transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#161615] text-[#FCF9F3] text-[14.5px] font-semibold hover:bg-[#2E2D2A] shadow-sm transition-all duration-200 whitespace-nowrap"
                 >
                   Say Hello
                   {Icons.arrow}
                 </a>
-                <ResumeButton resume={personal.resume} name={personal.name} size="lg" />
+                <ResumeButton resume={personal.resume} name={personal.name} />
+                <CopyEmailButton
+                  email={personal.email}
+                  label="Copy Email"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white border border-[#CFC5B2] text-[#161615] text-[14.5px] font-medium hover:border-[#161615] transition-all duration-200 whitespace-nowrap"
+                />
               </div>
             </div>
 

@@ -31,6 +31,7 @@
       "role": "Software Developer Intern",
       "status": "Completed",
       "duration": "Jun 2026 - Jul 2026",
+      "location": "Pune, Maharashtra",
       "description": "Contributed to a Report Engineering Platform that automates dynamic report generation through configuration-driven workflows. Developed React-based frontend applications with complex state management and data visualization, and built backend services using Python FastAPI and REST APIs for large-scale report generation.",
       "highlights": [
         "Built configuration-driven report generation workflows to automate dynamic enterprise reporting",
@@ -42,8 +43,45 @@
   "education": {
     "institution": "Walchand College of Engineering, Sangli",
     "degree": "Bachelor of Technology in Information Technology",
+    "duration": "2023 - 2027",
+    "grade": "8.9/10 CGPA",
     "focus": "Distributed Systems, Operating Systems, Data Structures & Algorithms, DBMS, Computer Networks"
   },
+  "leadership": [
+    {
+      "organization": "GDG On Campus, Walchand College of Engineering",
+      "role": "Co-Lead / Assistant Secretary",
+      "duration": "Aug 2024 - May 2026",
+      "location": "Sangli, Maharashtra",
+      "highlights": [
+        "Organized and coordinated technical events, workshops, and community initiatives across domains",
+        "Hosted and managed GIM 2K24, driving participant engagement and execution",
+        "Collaborated with mentors, speakers, and student volunteers on developer learning programs"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "label": "Problem Solving",
+      "value": "1,200+ Solved",
+      "detail": "Across Codeforces, CodeChef, and LeetCode"
+    },
+    {
+      "label": "CodeChef Starters 183",
+      "value": "Global Rank 88",
+      "detail": "3-Star programmer (Max Rating 1667)"
+    },
+    {
+      "label": "IIT Madras Shashtra",
+      "value": "Finalist",
+      "detail": "Shashtra Programming Contest"
+    },
+    {
+      "label": "ACM Hackathon",
+      "value": "Finalist",
+      "detail": "Team software engineering finals"
+    }
+  ],
   "skills": [
     {
       "category": "Languages",
@@ -67,6 +105,8 @@
       "name": "Aegis",
       "tagline": "Decentralized Distributed Rate Limiter & Adaptive Load-Shedding Proxy",
       "featured": true,
+      "categories": ["Backend & Systems"],
+      "liveNote": "Interactive CRDT mesh simulator & Redis benchmarks",
       "description": "A high-performance, decentralized distributed rate limiter and reverse proxy built in Go, designed to eliminate the network latency and single-point-of-failure bottlenecks of centralized Redis-backed architectures.",
       "highlights": [
         "Evaluates velocity limits purely in-memory in under 50 microseconds using Sliding Window CRDT G-Counters",
@@ -85,6 +125,13 @@
     {
       "name": "Textbook RAG",
       "tagline": "Multimodal Retrieval-Augmented Generation with Verifiable Citations",
+      "categories": ["AI / RAG", "Full-Stack"],
+      "pipeline": [
+        "HyDE Query Expansion",
+        "BM25 + ChromaDB (RRF)",
+        "Cross-Encoder Reranker",
+        "Parent-Child Citations"
+      ],
       "description": "A full-stack RAG pipeline for querying textbook knowledge bases that returns grounded answers along with verifiable chapter, section, and page-number references.",
       "highlights": [
         "5-step pipeline using HyDE query expansion, hybrid BM25 + ChromaDB retrieval with Reciprocal Rank Fusion, and cross-encoder reranking",
@@ -97,6 +144,7 @@
     {
       "name": "MoSPIHub",
       "tagline": "Survey & Microdata Query Portal with Go Ingestion Worker",
+      "categories": ["Backend & Systems", "Full-Stack"],
       "description": "A survey and microdata management portal built for MoSPI datasets (PLFS/HHRV/HHFV), pairing natural-language query resolution with high-throughput asynchronous CSV ingestion.",
       "highlights": [
         "Dedicated Go CSV worker service processing Redis job queues into AWS RDS PostgreSQL",
@@ -109,6 +157,7 @@
     {
       "name": "Uploadify",
       "tagline": "Creator-Editor Video Collaboration & YouTube Publishing Platform",
+      "categories": ["Full-Stack"],
       "description": "A full-stack video collaboration platform enabling structured workflows between YouTube creators and video editors from raw upload to final channel publishing.",
       "highlights": [
         "Role-based dashboards for creators and editors backed by Amazon S3 video storage",
@@ -121,6 +170,7 @@
     {
       "name": "ShellChat",
       "tagline": "Multithreaded TCP/IP Room-Based Chat Server in C++",
+      "categories": ["Backend & Systems"],
       "description": "A real-time multi-client chatroom server and terminal client built in C++ with dynamic public/private rooms and concurrent client handling.",
       "highlights": [
         "Supports public room discovery, key-protected private rooms, and real-time room message broadcasting",
